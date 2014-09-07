@@ -2,7 +2,7 @@
  * Copyright (C) 2014 Dominik Schadow, dominikschadow@gmail.com
  *
  * This file is part of the Java Security project.
- * 
+ *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -35,31 +35,28 @@ import java.io.PrintWriter;
  *
  * @author Dominik Schadow
  */
-@WebServlet(name = "CSPServlet", urlPatterns = {"/CSPServlet"})
+@WebServlet(name = "CSPServlet", urlPatterns = {"/csp"})
 public class CSPServlet extends HttpServlet {
     private Logger logger = LoggerFactory.getLogger(getClass());
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException {
-        logger.info("Processing POST request with Content Security Policy");
+        String name = request.getParameter("cspName");
 
-        String name = request.getParameter("name2");
-        logger.info("Received " + name + " as POST parameter");
+        logger.info("Received {} as name", name);
 
         response.setContentType("text/html");
-        // report-uri is optional but a good start to block and report violations at first
-        response.setHeader("Content-Security-Policy", "default-src 'self'; report-uri CSPReporting");
+        response.setHeader("Content-Security-Policy", "default-src 'self'");
 
         try (PrintWriter out = response.getWriter()) {
-            out.println("<html>");
-            out.println("<head>");
-            out.println("<link rel=\"stylesheet\" type=\"text/css\" href=\"styles.css\" />");
-            out.println("<title>Cross-Site Scripting (XSS): Content Security Policy</title>");
+            out.println("<html><head>");
+            out.println("<title>XSS - Content Security Policy</title>");
+            out.println("<link rel=\"stylesheet\" type=\"text/css\" href=\"resources/css/styles.css\" />");
             out.println("</head>");
             out.println("<body>");
-            out.println("<h1>Cross-Site Scripting (XSS): Content Security Policy</h1>");
-            out.println("<p><strong>Hello</strong> " + name + "</p>");
-            out.println("</body>");
-            out.println("</html>");
+            out.println("<h1>XSS - Content Security Policy</h1>");
+            out.println("<p>[" + name + "]</p>");
+            out.println("<p><a href=\"index.jsp\">Home</a></p>");
+            out.println("</body></html>");
         } catch (IOException ex) {
             logger.error(ex.getMessage(), ex);
         }
