@@ -37,7 +37,7 @@ import static org.springframework.web.bind.annotation.RequestMethod.GET;
  * @author Dominik Schadow
  */
 @Controller
-@RequestMapping(value = "/user/list")
+@RequestMapping(value = "/contacts/list")
 public class ListController {
     private Logger logger = LoggerFactory.getLogger(getClass());
     private JdbcTemplate jdbcTemplate;
@@ -60,7 +60,7 @@ public class ListController {
 
         model.addAttribute("contacts", contacts);
 
-        return "user/list";
+        return "contacts/list";
     }
 
     private String getCurrentUsername() {
