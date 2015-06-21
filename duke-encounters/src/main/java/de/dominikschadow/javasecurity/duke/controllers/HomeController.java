@@ -38,4 +38,9 @@ public class HomeController {
 
         return "index";
     }
+
+    @RequestMapping(value = "search", method = GET)
+    public String searchEncounters(Model model) {
+        return "search";
+    }
 }
